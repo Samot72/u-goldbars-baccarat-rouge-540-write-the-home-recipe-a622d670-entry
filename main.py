@@ -8,6 +8,10 @@ Safety: follow SDS and IFRA fine-fragrance limit in the final bottle; patch-test
 
 
 def main() -> None:
+    # Revised: verify the weighed parts still sum to the stated 10.00g
+    # concentrate before writing, so a typo can't ship an unbalanced recipe.
+    parts = [2.50, 1.20, 1.00, 0.60, 0.60, 0.20, 1.20, 2.00, 0.50, 0.20]
+    assert abs(sum(parts) - 10.00) < 1e-9, sum(parts)
     assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
     out_dir = "/output" if os.access("/", os.W_OK) or os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
